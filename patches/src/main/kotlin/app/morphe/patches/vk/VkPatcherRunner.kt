@@ -17,7 +17,6 @@ import app.morphe.patches.vk.misc.nativePatch
 import app.morphe.patches.vk.misc.pushNotificationsPatch
 import app.morphe.patches.vk.misc.securityPatch
 import app.morphe.patches.vk.misc.telemetryPatch
-import app.morphe.patches.vk.misc.vpnDetectionPatch
 import app.morphe.patches.vk.music.audioAdsPatch
 import app.morphe.patches.vk.music.backgroundPlaybackPatch
 import app.morphe.patches.vk.music.musicCachePatch
@@ -105,7 +104,6 @@ fun main(args: Array<String>) {
             iconColorPatch,
             securityPatch,
             pushNotificationsPatch,
-            vpnDetectionPatch,
             musicCachePatch,
             telemetryPatch
         )
