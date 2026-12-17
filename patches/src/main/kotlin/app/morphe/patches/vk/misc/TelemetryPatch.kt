@@ -29,7 +29,8 @@ internal object MyTrackerTrackEventWithMapFingerprint : Fingerprint(
 @Suppress("unused")
 val telemetryPatch = bytecodePatch(
     name = "Disable telemetry",
-    description = "Disables MyTracker analytics. VK's internal AppStartReporter / BaseAnalyticsSender are intentionally left intact because they carry notification-sync/heartbeat traffic (stubbing them made the unread badge stick and delayed message pushes)."
+    description = "Disables MyTracker analytics. VK's internal AppStartReporter / BaseAnalyticsSender are intentionally left intact because they carry notification-sync/heartbeat traffic (stubbing them made the unread badge stick and delayed message pushes).",
+    default = true
 ) {
     compatibleWith(COMPATIBILITY_VK)
 

@@ -20,7 +20,7 @@ val pushNotificationsPatch = bytecodePatch(
     name = "Fix push notifications",
     description = "Sends the official package name and signing certificate in Firebase requests, " +
         "so a re-signed or cloned app gets an FCM token and receives push notifications in the background.",
-    default = true
+    default = false
 ) {
     compatibleWith(COMPATIBILITY_VK)
 

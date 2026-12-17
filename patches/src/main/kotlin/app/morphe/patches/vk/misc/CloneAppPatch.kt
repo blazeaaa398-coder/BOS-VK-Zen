@@ -14,7 +14,7 @@ private lateinit var packageNameOption: Option<String>
 val cloneAppPatch = resourcePatch(
     name = "Clone app",
     description = "Changes the package name to com.vkontakte.morphe so VK can be installed side-by-side with official VK.",
-    default = true
+    default = false
 ) {
     compatibleWith(COMPATIBILITY_VK)
     dependsOn(nativePatch)

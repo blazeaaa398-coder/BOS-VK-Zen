@@ -1,0 +1,48 @@
+# BOS audit: VK Zen / VK (2026-12-17)
+
+Upstream: PerfLite/VK-Zen v1.2.4 (main f518219f), GPL-3.0, 15 patches.
+VK: com.vkontakte.android, APK, supported 8.201 / 8.200 / 8.195, minSdk 26.
+No newer/cleaner main-VK Morphe source found 2026-12-17 (GitHub search: only
+PerfLite VK Video/Messenger/TV/RuStore siblings and hexberk VK Messenger).
+
+Checked VK extension code (extensions/vk):
+- No tracker/analytics SDK added, no advertising-ID, ANDROID_ID, IMEI, location,
+  contacts, clipboard read, token/access_token reading, WebView, loadLibrary,
+  Runtime.exec, DexClassLoader, or bundled native .so/.aar in the extension.
+- Network only in MusicCache: downloads the track/HLS segment URLs already present
+  in the VK MusicTrack object, on user download action, with a spoofed
+  VKAndroidApp User-Agent; saves plain audio to public Music/VK Morphe via MediaStore.
+- SharedPreferences only for own navigation/video-quality/friends settings (MODE_PRIVATE).
+- Reflection is into VK's own feed/clips/navigation/music objects to filter ads/UI.
+- Spoofing present upstream: VpnSpoof (network/proxy state), FirebaseSpoof
+  (X-Android-Package/X-Android-Cert headers with official VK cert SHA-1),
+  BuildInfo official-package check, native anti-tamper byte patches in
+  libvkcore.so/libvkmedia.so (signature/integrity kill-guards; no added native code).
+- Shared Morphe template library contains TextTranslator
+  (translate.googleapis.com, sends text to Google) and an About/update checker
+  (api.morphe.software, raw.githubusercontent.com). Neither is referenced by the
+  VK patches/settings activity; translator removed, About checker left as dead
+  template code (unreachable from VK patches) and noted here.
+- Disable telemetry stubs MyTracker only; VK internal analytics intentionally left
+  (upstream: stubbing broke badge/push sync).
+
+BOS changes:
+- REMOVED Bypass VPN detection patch + VpnSpoof extension class.
+- REMOVED VPN parts of Bypass security and package checks
+  (DeviceState.isVpnConnected fake, MusicVpnSnackbarManager disable).
+- REMOVED TextTranslator (translate.googleapis.com).
+- Default OFF: Clone app (package rename), Fix push notifications
+  (Firebase package/cert spoof - enable only if cloned/re-signed push is needed),
+  App icon colors, Unlock offline music downloads (plain-file downloads).
+- Disable telemetry explicitly default ON.
+- Version bumped 1.2.4 -> 1.2.5 for the BOS build. 14 patches remain.
+
+Warnings:
+- Patched VK violates VK ToS; account restriction/ban is a real risk, as with any
+  re-signed client. Background music/offline downloads unlock paid features.
+- Native anti-tamper + security patches are required for a re-signed APK not to
+  crash, but they weaken VK's own integrity checks by design.
+- Without Clone/Firebase-spoof defaults, install replaces official VK (same
+  package, different signature: uninstall official first, data loss) and push may
+  not work until Fix push notifications is enabled.
+- Not device-tested.

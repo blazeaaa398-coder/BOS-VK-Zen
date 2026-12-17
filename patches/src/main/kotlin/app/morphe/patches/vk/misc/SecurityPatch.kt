@@ -4,7 +4,6 @@ import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.bytecodePatch
 import app.morphe.patches.vk.shared.Constants.COMPATIBILITY_VK
-import app.morphe.patches.vk.shared.references
 
 internal object AuthBridgeIllegalAccessFingerprint : Fingerprint(
     returnType = "V",
@@ -43,23 +42,10 @@ internal object HijackingAppsNotificationOFingerprint : Fingerprint(
     parameters = listOf("L")
 )
 
-// isVpn(): the only no-arg boolean getter that delegates to hasTransport(int) (TRANSPORT_VPN)
-internal object DeviceStateIsVpnFingerprint : Fingerprint(
-    custom = { method, classDef -> classDef.sourceFile == "DeviceState.kt" && method.references("(I)Z") },
-    returnType = "Z",
-    parameters = emptyList()
-)
-
-internal object MusicVpnSnackbarManagerShowFingerprint : Fingerprint(
-    custom = { _, classDef -> classDef.sourceFile == "MusicVpnSnackbarManager.kt" },
-    returnType = "V",
-    parameters = listOf("Landroid/content/Context;", "Z")
-)
-
 @Suppress("unused")
 val securityPatch = bytecodePatch(
     name = "Bypass security and package checks",
-    description = "Bypasses package verification in AuthBridge and BuildInfo to prevent profile crash and unofficial client warnings, disables dangerous app detection, and disables VPN detection in music.",
+    description = "Bypasses package verification in AuthBridge and BuildInfo to prevent profile crash and unofficial client warnings, disables dangerous app detection.",
     default = true
 ) {
     compatibleWith(COMPATIBILITY_VK)
@@ -117,26 +103,7 @@ val securityPatch = bytecodePatch(
             )
         }
 
-        // Fake DeviceState.isVpnConnected() to always return false
-        DeviceStateIsVpnFingerprint.method.apply {
-            addInstructions(
-                0,
-                """
-                    const/4 v0, 0x0
-                    return v0
-                """
-            )
-        }
 
-        // Disable MusicVpnSnackbarManager.a (showing "Disconnect VPN" snackbar in Music)
-        MusicVpnSnackbarManagerShowFingerprint.method.apply {
-            addInstructions(
-                0,
-                """
-                    return-void
-                """
-            )
-        }
     }
 }
 

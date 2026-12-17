@@ -73,7 +73,7 @@ val musicCachePatch = bytecodePatch(
     description = "Makes the native download buttons (player icon and the \"download\" menu action) " +
         "work without a VK Music subscription, so tracks are saved to VK's offline cache and " +
         "appear in the \"Downloaded\" section for offline listening. Also re-enables the music player disk cache.",
-    default = true
+    default = false
 ) {
     compatibleWith(COMPATIBILITY_VK)
 

@@ -121,7 +121,7 @@ private fun recolorArtwork(bytes: ByteArray, glow: IntArray, plate: IntArray): B
 val iconColorPatch = resourcePatch(
     name = "App icon colors",
     description = "Recolors the VK Zen launcher artwork: the glow around the logo and the background plate.",
-    default = true,
+    default = false,
 ) {
     compatibleWith(COMPATIBILITY_VK)
 
