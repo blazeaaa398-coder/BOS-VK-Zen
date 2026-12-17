@@ -48,3 +48,10 @@ Warnings:
   package, different signature: uninstall official first, data loss) and push may
   not work until Fix push notifications is enabled.
 - Not device-tested.
+
+Privacy defaults pass (2026-12-17, v1.2.6): Clone app / Fix push notifications
+(Firebase cert spoof) / App icon colors / Unlock offline music downloads verified
+default OFF; Disable telemetry / Disable audio ads / Hide feed+clips ads default ON.
+Dead template About/update checker (api.morphe.software, raw.githubusercontent.com)
+neutralized in AboutRoutes: no network request, static links only. VPN spoof and
+TextTranslator already removed (verified absent).
