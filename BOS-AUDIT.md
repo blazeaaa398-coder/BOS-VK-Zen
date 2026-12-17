@@ -35,6 +35,8 @@ BOS changes:
   (Firebase package/cert spoof - enable only if cloned/re-signed push is needed),
   App icon colors, Unlock offline music downloads (plain-file downloads).
 - Disable telemetry explicitly default ON.
+- Gradle wrapper pinned 9.8.2 (bad distribution checksum, CI dropped upstream)
+  -> 9.8.1 with the checksum used by BOS-fakh, so Actions can build.
 - Version bumped 1.2.4 -> 1.2.5 for the BOS build. 14 patches remain.
 
 Warnings:
