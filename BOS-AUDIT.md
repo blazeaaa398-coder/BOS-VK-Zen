@@ -55,3 +55,15 @@ default OFF; Disable telemetry / Disable audio ads / Hide feed+clips ads default
 Dead template About/update checker (api.morphe.software, raw.githubusercontent.com)
 neutralized in AboutRoutes: no network request, static links only. VPN spoof and
 TextTranslator already removed (verified absent).
+
+Upstream merge 2026-12-27 (v1.3.1): PerfLite/VK-Zen v1.3.0 merged (VK 10.3,
+Hide VK Donut default on). BOS removals/defaults kept, upstream release.yml
+not taken, wrapper stays 9.8.1. Audit: bos-upstream-2026-12-27-vk-brave-busuu-audit.md.
+
+Upstream merge 2027-01-01 (v1.4.1): PerfLite/VK-Zen v1.4.0 merged (VK 10.4.1
+target; Privacy patch - no-read/no-typing/no-story-seen, patch default on but
+all three in-app toggles default OFF, inert until enabled in VK Zen settings).
+Diff audited clean: no trackers/data collection/new hosts/permissions/native;
+VPN spoof and TextTranslator stay removed; risky defaults stay off, Disable
+telemetry on; upstream release.yml not taken; New-Year bundle icon skipped.
+Audit: bos-vk-zen-1.4.0-audit-2027-01-01.md. Not device-tested.
