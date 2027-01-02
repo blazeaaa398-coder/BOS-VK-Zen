@@ -67,3 +67,5 @@ Diff audited clean: no trackers/data collection/new hosts/permissions/native;
 VPN spoof and TextTranslator stay removed; risky defaults stay off, Disable
 telemetry on; upstream release.yml not taken; New-Year bundle icon skipped.
 Audit: bos-vk-zen-1.4.0-audit-2027-01-01.md. Not device-tested.
+
+Upstream merge 2027-01-02 (v1.4.3): PerfLite/VK-Zen v1.4.1+v1.4.2 merged (Blur control patch - modal-blur disable and 2x blur downscale, patch default on but both in-app toggles default OFF; Skip startup splash animation patch default ON with no in-app toggle - uncheck in Manager to keep splash wait/startup haptic). VK targets unchanged (10.4.1/10.3, 8.201/8.200/8.195). Diff audited clean: no trackers/data collection/new runtime hosts/permissions/native; VPN spoof and TextTranslator stay removed; Privacy toggles stay off; risky defaults stay off, Disable telemetry on; upstream release.yml not taken; wrapper stays 9.8.1. Audit: bos-vk-zen-1.4.2-audit-2027-01-02.md. Not device-tested.
